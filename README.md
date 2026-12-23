@@ -4,7 +4,7 @@
 
 ZipForge is a **browser-based** developer utility that takes a tree-format folder structure, parses it, optionally generates real file contents using a **local Ollama AI model**, and packages everything into a downloadable `.zip` file. No application backend is required. ZIP generation runs in your browser; optional AI generation uses your local Ollama instance. The page loads JSZip and fonts from CDNs.
 
-![Version](https://img.shields.io/badge/version-1.2.0-7fff6e?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.2.1-7fff6e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-4fc3f7?style=flat-square)
 ![Ollama](https://img.shields.io/badge/AI-Ollama%20%2B%20qwen2.5--coder-ff6b9d?style=flat-square)
 
