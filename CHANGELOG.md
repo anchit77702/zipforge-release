@@ -4,6 +4,22 @@ All notable changes to ZipForge are documented here.
 
 ---
 
+## [1.2.1] — 2026-12-23
+
+### Fixed
+- Reject absolute paths, traversal-like name components, embedded path separators, reserved Windows device names and control characters before generating archives.
+- Stop ZIP generation on invalid input instead of silently producing a partial archive.
+
+### Added
+- Dependency-free parser smoke test: a nested tree and ten invalid-name regressions.
+- Verified input/output demonstration in the README.
+
+### Documentation
+- Correct local startup and restrict the optional Ollama origin to localhost.
+- Core parser tests passed; browser/AI integration is not newly certified.
+
+---
+
 ## [1.2.0] — 2026-03-21
 
 ### Added
