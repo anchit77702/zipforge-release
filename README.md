@@ -1,5 +1,7 @@
 # ⚡ ZipForge
 
+[Tagged release: v1.2.1](https://github.com/anchit77702/zipforge-release/releases/tag/v1.2.1) — Download the parser safety patch source archive.
+
 > Transform text-based folder structures into fully generated project ZIP files — instantly.
 
 ZipForge is a **browser-based** developer utility that takes a tree-format folder structure, parses it, optionally generates real file contents using a **local Ollama AI model**, and packages everything into a downloadable `.zip` file. No application backend is required. ZIP generation runs in your browser; optional AI generation uses your local Ollama instance. The page loads JSZip and fonts from CDNs.
