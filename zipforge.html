@@ -903,14 +903,17 @@ function parseStructure(text) {
 
     if (!name) continue;
 
-    // Validate name
-    if (/[<>:"|?*]/.test(name)) {
-      errors.push(`Line ${i + 1}: Invalid characters in name "${name}"`);
+    // Every line is a single file or directory name, never a path.
+    // Reject path traversal, absolute paths and control characters before ZIP creation.
+    const cleanName = name.replace(/\/$/, '');
+    if (!cleanName || cleanName === '.' || cleanName === '..' ||
+        /[<>:"|?*\/\\\x00-\x1f]/.test(cleanName) ||
+        /[. ]$/.test(cleanName) ||
+        /^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(cleanName)) {
+      errors.push(`Line ${i + 1}: Invalid file or folder name "${name}"`);
       continue;
     }
-
     const isDir = name.endsWith('/') || (!name.includes('.') && !looksLikeFile(name));
-    const cleanName = name.replace(/\/$/, '');
 
     entries.push({ depth, name: cleanName, isDir, raw });
   }
@@ -1077,6 +1080,9 @@ async function handleGenerate() {
 
   if (errors.length) {
     showErrors(errors);
+    setStatus('error', 'Fix invalid file or folder names before generating.');
+    setProgress(0, false);
+    return;
   }
 
   if (!entries.length) {
