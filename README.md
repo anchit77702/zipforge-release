@@ -2,7 +2,7 @@
 
 > Transform text-based folder structures into fully generated project ZIP files — instantly.
 
-ZipForge is a **client-side, zero-dependency** developer utility that takes a tree-format folder structure, parses it, optionally generates real file contents using a **local Ollama AI model**, and packages everything into a downloadable `.zip` file. No server. No uploads. Runs entirely in your browser.
+ZipForge is a **browser-based** developer utility that takes a tree-format folder structure, parses it, optionally generates real file contents using a **local Ollama AI model**, and packages everything into a downloadable `.zip` file. No application backend is required. ZIP generation runs in your browser; optional AI generation uses your local Ollama instance. The page loads JSZip and fonts from CDNs.
 
 ![Version](https://img.shields.io/badge/version-1.2.0-7fff6e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-4fc3f7?style=flat-square)
@@ -52,8 +52,8 @@ ZipForge is a **client-side, zero-dependency** developer utility that takes a tr
 ### Step 1 — Clone or Download
 
 ```bash
-git clone https://github.com/yourusername/zipforge.git
-cd zipforge
+git clone https://github.com/anchit77702/zipforge-release.git
+cd zipforge-release
 ```
 
 Or just download `zipforge.html` directly — it's a single self-contained file.
@@ -68,7 +68,7 @@ Or just download `zipforge.html` directly — it's a single self-contained file.
 cd path/to/zipforge
 
 # Python 3
-python -m http.server 8080
+python -m http.server 8080 --bind 127.0.0.1
 
 # Python 2
 python -m SimpleHTTPServer 8080
@@ -106,23 +106,23 @@ This downloads ~400MB. Only needs to be done once.
 
 ### Start Ollama with CORS Enabled
 
-ZipForge makes API calls to `http://localhost:11434` from the browser. You **must** set `OLLAMA_ORIGINS` or the browser will block the requests.
+ZipForge makes API calls to `http://localhost:11434` from the browser. If the browser blocks requests, configure `OLLAMA_ORIGINS` for the exact local page origin. Keep Ollama bound to localhost and avoid wildcard origins. See the [Ollama FAQ](https://docs.ollama.com/faq).
 
 **Windows (PowerShell):**
 ```powershell
-$env:OLLAMA_ORIGINS = "*"
+$env:OLLAMA_ORIGINS = "http://localhost:8080"
 ollama serve
 ```
 
 **Windows (CMD):**
 ```cmd
-set OLLAMA_ORIGINS=*
+set OLLAMA_ORIGINS=http://localhost:8080
 ollama serve
 ```
 
 **macOS / Linux:**
 ```bash
-OLLAMA_ORIGINS="*" ollama serve
+OLLAMA_ORIGINS="http://localhost:8080" ollama serve
 ```
 
 > Run these commands **one at a time**. Do not paste both on the same line.
@@ -149,7 +149,7 @@ Set CUDA device explicitly before starting Ollama:
 
 **Windows (PowerShell):**
 ```powershell
-$env:OLLAMA_ORIGINS = "*"
+$env:OLLAMA_ORIGINS = "http://localhost:8080"
 $env:CUDA_VISIBLE_DEVICES = "0"
 ollama serve
 ```
@@ -299,7 +299,7 @@ Change it to any model you have pulled (e.g. `qwen2.5-coder:1.5b`, `gemma3:1b`).
 
 ### "Ollama unreachable"
 - Make sure `ollama serve` is running
-- Make sure `OLLAMA_ORIGINS=*` is set **before** running `ollama serve`
+- Make sure `OLLAMA_ORIGINS=http://localhost:8080` is set **before** running `ollama serve`
 - Make sure you're accessing ZipForge via `http://localhost:8080` not `file://`
 
 ### Model generates wrong content for `requirements.txt` / `Dockerfile`
