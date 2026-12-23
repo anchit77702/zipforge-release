@@ -49,6 +49,10 @@ ZipForge is a **browser-based** developer utility that takes a tree-format folde
 
 ## Example and parser checks
 
+![Verified ZipForge input and parser output](docs/parser-demo.svg)
+
+The diagram shows actual paths returned by the shipped parser, not a browser screenshot.
+
 Paste this into the tree editor:
 
 ```text
