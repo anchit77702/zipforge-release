@@ -47,6 +47,27 @@ ZipForge is a **browser-based** developer utility that takes a tree-format folde
 
 ---
 
+## Example and parser checks
+
+Paste this into the tree editor:
+
+```text
+demo/
+├── README.md
+└── src/
+    └── main.py
+```
+
+The parser produces the directory `demo/`, the file `demo/README.md`, and the nested file `demo/src/main.py`. Entries must be individual names, not absolute paths or path traversal components. Invalid entries stop ZIP generation rather than silently building a partial archive.
+
+Run the dependency-free parser regression checks with Node.js:
+
+```bash
+node tests/parser.test.cjs
+```
+
+The tests cover the nested tree and ten invalid-name inputs, including traversal, separators, Windows reserved names, and control characters. They exercise the shipped parser only; AI requests and browser ZIP generation require separate integration testing.
+
 ## 🚀 Quick Start
 
 ### Step 1 — Clone or Download
